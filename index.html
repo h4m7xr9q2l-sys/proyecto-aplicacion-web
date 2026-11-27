@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Método Húngaro Pro — Programación Lineal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <h1>Optimizador de Asignación — Método Húngaro</h1>
+      <p>Programación Lineal • Algoritmo Iterativo Paso a Paso y Cobertura de Ceros</p>
+    </header>
+
+    <!-- PANEL DE CONFIGURACIÓN -->
+    <section class="card">
+      <div class="controls">
+        <div class="control-group">
+          <label for="tamano"><strong>Dimensión (N×N):</strong></label>
+          <input type="number" id="tamano" min="2" max="8" value="4" />
+
+          <select id="objetivo">
+            <option value="minimizar">Minimizar Costos / Tiempos</option>
+            <option value="maximizar">Maximizar Ganancias / Eficiencia</option>
+          </select>
+        </div>
+
+        <div class="button-group">
+          <button id="btn-ejemplo" class="btn btn-secondary">Cargar Caso con Iteraciones</button>
+          <button id="btn-limpiar" class="btn btn-outline">Limpiar Matriz</button>
+          <button id="btn-resolver" class="btn btn-primary">Resolver Paso a Paso</button>
+        </div>
+      </div>
+
+      <p class="tip">💡 <em>Tip: Haz clic sobre los nombres de las filas y columnas para personalizarlos (ej. Trabajador, Máquina, Tarea).</em></p>
+
+      <div class="table-container" id="tabla-entrada-container"></div>
+    </section>
+
+    <!-- CONTENEDOR DE RESULTADOS -->
+    <div id="resultados-container" class="hidden">
+      <!-- RESUMEN ÓPTIMO -->
+      <section class="card card-success">
+        <h2 class="success-title">Asignación Óptima Encontrada</h2>
+        <div id="asignaciones-grid" class="asignaciones-grid"></div>
+        <div id="total-optimo" class="total-optimo"></div>
+      </section>
+
+      <!-- DESARROLLO PASO A PASO -->
+      <h2 class="section-title">Desarrollo Matemático Paso a Paso</h2>
+      <div id="pasos-container"></div>
+    </div>
+  </div>
+
+  <script src="hungaro.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
